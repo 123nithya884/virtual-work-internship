@@ -1,6 +1,6 @@
 # Campus Events — Docker and CI Internship Task
 
-A small Flask college-event portal packaged with Docker Compose and PostgreSQL. Students can add and browse events. The service exposes `/health`, which returns `ok`.
+A campus event experience with a responsive three-page static website, alongside a Flask college-event portal packaged with Docker Compose and PostgreSQL. The service exposes `/health`, which returns `ok`.`r`n`r`n## Live website`r`n`r`nhttps://123nithya884.github.io/virtual-work-internship/`r`n`r`nThe static pages (`index.html`, `events.html`, and `about.html`) are hosted on GitHub Pages over HTTPS. Pages serves the HTML, CSS, and JavaScript files through a CDN. A push to the publishing branch triggers a new deployment; allow a short time for it to appear. `404.html` is the custom not-found page.
 
 [![CI](https://github.com/123nithya884/virtual-work-internship/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/123nithya884/virtual-work-internship/actions/workflows/ci.yml)
 
@@ -19,7 +19,7 @@ Browser -> Flask app container (port 8080) -> PostgreSQL container
 - `Dockerfile` — Python slim image; Gunicorn runs as a non-root user.
 - `docker-compose.yml` — app and PostgreSQL with health check and named data volume.
 - `tests/test_app.py` — tests for health, event listing and form submission.
-- `.github/workflows/ci.yml` — tests and builds the Docker image on pushes and pull requests to `main`.
+- `.github/workflows/ci.yml` — tests and builds the Docker image on pushes and pull requests to `main`.`r`n- `index.html`, `events.html`, `about.html`, `styles.css`, `site.js`, and `404.html` — the responsive static website and custom not-found page.
 
 ## Run locally
 
@@ -34,7 +34,7 @@ Requirements: Docker Desktop with Docker Compose.
 
 ## Continuous integration
 
-The GitHub Actions workflow checks out the code, sets up Python 3.12, installs dependencies, runs three automated tests, and builds the Docker image. CI checks changes automatically. CD would publish or deploy the app; this project does not configure deployment. No repository secrets are needed.
+The GitHub Actions workflow checks out the code, sets up Python 3.12, installs dependencies, runs three automated tests, and builds the Docker image. GitHub Pages publishes the static website from the `main` branch root. CI checks changes automatically; Pages handles website deployment. No repository secrets are needed.
 
 ## CI failure and fix demonstration
 
@@ -47,3 +47,4 @@ Add a screenshot of the running portal and the actual `docker ps` output after r
 ## Configuration and safety
 
 The database password is read from `DB_PASSWORD`. `.env` is ignored by Git and must not be committed. `.env.example` contains only a replaceable sample value.
+
