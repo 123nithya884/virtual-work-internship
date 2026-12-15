@@ -1,69 +1,49 @@
-# Campus Events — Docker Internship Task
+# Campus Events — Docker and CI Internship Task
 
-A small Flask college-event portal packaged with Docker Compose and PostgreSQL. It supports adding events, persists records in PostgreSQL, and exposes a health endpoint at `/health` that returns `ok`.
+A small Flask college-event portal packaged with Docker Compose and PostgreSQL. Students can add and browse events. The service exposes `/health`, which returns `ok`.
+
+[![CI](https://github.com/123nithya884/virtual-work-internship/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/123nithya884/virtual-work-internship/actions/workflows/ci.yml)
 
 ## Architecture
 
 ```text
 Browser -> Flask app container (port 8080) -> PostgreSQL container
                  |                               |
-             /health                          named volume
+              /health                        named volume
                                              postgres_data
 ```
 
-## Files
+## Project files
 
-- `app.py` — event listing/form and `/health` endpoint.
-- `Dockerfile` — Python slim image, installs dependencies and runs Gunicorn as a non-root user.
-- `docker-compose.yml` — app plus PostgreSQL with health check and persistent named volume.
-- `.env.example` — sample environment variable; copy it to `.env` and change the local password before starting.
-- `.dockerignore` — keeps local secrets and unnecessary files out of the Docker build context.
+- `app.py` — event list/form and health endpoint.
+- `Dockerfile` — Python slim image; Gunicorn runs as a non-root user.
+- `docker-compose.yml` — app and PostgreSQL with health check and named data volume.
+- `tests/test_app.py` — tests for health, event listing and form submission.
+- `.github/workflows/ci.yml` — tests and builds the Docker image on pushes and pull requests to `main`.
 
 ## Run locally
 
 Requirements: Docker Desktop with Docker Compose.
 
-1. Copy `.env.example` to `.env` and replace the sample `DB_PASSWORD` value with a local password.
-2. Start the app and database:
+1. Copy `.env.example` to `.env` and change the sample `DB_PASSWORD` to a local password.
+2. Start the app and database: `docker compose up --build -d`
+3. Open <http://localhost:8080> and add an event.
+4. Check health: `curl http://localhost:8080/health` — it should return `ok`.
+5. View containers: `docker ps`.
+6. Stop containers while keeping database data: `docker compose down`. Events persist in the `postgres_data` volume. `docker compose down -v` also removes the database volume.
 
-   ```bash
-   docker compose up --build -d
-   ```
+## Continuous integration
 
-3. Open <http://localhost:8080>. Add an event using the form.
-4. Check the health endpoint; it should return `ok`:
+The GitHub Actions workflow checks out the code, sets up Python 3.12, installs dependencies, runs three automated tests, and builds the Docker image. CI checks changes automatically. CD would publish or deploy the app; this project does not configure deployment. No repository secrets are needed.
 
-   ```bash
-   curl http://localhost:8080/health
-   ```
+## CI failure and fix demonstration
 
-5. View running containers:
+On the separate `ci-demo` branch, [PR #1](https://github.com/123nithya884/virtual-work-internship/pull/1) first changed the event assertion to an incorrect expectation. GitHub Actions recorded the [failed run](https://github.com/123nithya884/virtual-work-internship/actions/runs/49600367772). The assertion was then corrected, and the [follow-up run passed](https://github.com/123nithya884/virtual-work-internship/actions/runs/49600579481). The demonstration PR is not merged; `main` remains green. Open each run link to view its check details and logs.
 
-   ```bash
-   docker ps
-   ```
+## Local runtime evidence
 
-6. Stop the containers while preserving database data:
-
-   ```bash
-   docker compose down
-   ```
-
-   Start again with `docker compose up -d`; saved events remain in the `postgres_data` volume. To remove the database data too, use `docker compose down -v`.
-
-## Screenshot and container output
-
-Add a screenshot of the running portal in this section and paste the actual `docker ps` output after running the commands above. Docker is not installed in the environment used to prepare this repository, so I could not create genuine local runtime screenshots or container output here.
+Add a screenshot of the running portal and the actual `docker ps` output after running it locally. Docker is not installed in the environment used to prepare this repository, so genuine local runtime evidence could not be captured here.
 
 ## Configuration and safety
 
-The database password is read from the `DB_PASSWORD` environment variable. The real `.env` file is ignored by Git and must not be committed. `.env.example` contains only a replaceable sample value.
-
-
-## CI/CD workflow
-
-[![CI](https://github.com/123nithya884/virtual-work-internship/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/123nithya884/virtual-work-internship/actions/workflows/ci.yml)
-
-The GitHub Actions workflow in `.github/workflows/ci.yml` runs on pushes to `main` and pull requests targeting `main`. It checks out the code, installs Python dependencies, runs three automated tests, and builds the Docker image. This is continuous integration (CI): it checks every change automatically. Continuous delivery/deployment (CD) would publish or deploy the app; this project does not configure a deployment step. No GitHub secrets are needed for this workflow.
-
-To see actual passing and intentionally failing CI runs, open the [Actions page](https://github.com/123nithya884/virtual-work-internship/actions). A failed-run demonstration and its follow-up fix on a separate branch, plus screenshots of those runs, still need to be added for the internship checklist.
+The database password is read from `DB_PASSWORD`. `.env` is ignored by Git and must not be committed. `.env.example` contains only a replaceable sample value.
