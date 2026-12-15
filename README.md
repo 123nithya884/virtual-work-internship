@@ -58,3 +58,12 @@ Add a screenshot of the running portal in this section and paste the actual `doc
 ## Configuration and safety
 
 The database password is read from the `DB_PASSWORD` environment variable. The real `.env` file is ignored by Git and must not be committed. `.env.example` contains only a replaceable sample value.
+
+
+## CI/CD workflow
+
+[![CI](https://github.com/123nithya884/virtual-work-internship/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/123nithya884/virtual-work-internship/actions/workflows/ci.yml)
+
+The GitHub Actions workflow in `.github/workflows/ci.yml` runs on pushes to `main` and pull requests targeting `main`. It checks out the code, installs Python dependencies, runs three automated tests, and builds the Docker image. This is continuous integration (CI): it checks every change automatically. Continuous delivery/deployment (CD) would publish or deploy the app; this project does not configure a deployment step. No GitHub secrets are needed for this workflow.
+
+To see actual passing and intentionally failing CI runs, open the [Actions page](https://github.com/123nithya884/virtual-work-internship/actions). A failed-run demonstration and its follow-up fix on a separate branch, plus screenshots of those runs, still need to be added for the internship checklist.
